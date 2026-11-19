@@ -19,5 +19,8 @@ export default defineConfig([
             'no-console': 'error',
         },
     },
+    {
+        ignores: ['dist/**', 'node_modules/**'],
+    },
     eslintConfigPrettier,
 ]);
