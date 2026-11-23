@@ -32,3 +32,11 @@ header {
 nav a.active {
     color: #000000;
 }
+
+.activePage {
+    display: block;
+}
+
+section {
+    display: none;
+}

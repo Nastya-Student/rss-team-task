@@ -1,3 +1,5 @@
+import { activePage } from './mainPage';
+
 type Developer = {
     name: string;
     github: string;
@@ -10,11 +12,16 @@ export const developers: Developer[] = [
 ];
 
 export const renderAboutPage = (): void => {
-    const main = document.querySelector('#main');
-    if (!main) {
+    const container = document.querySelector('#about-container');
+    if (!container) {
         return;
     }
-    main.replaceChildren();
+
+    container.classList.toggle('activePage', container.id === activePage);
+
+    if (container.hasChildNodes()) {
+        return;
+    }
 
     developers.forEach((developer) => {
         const card = document.createElement('div');
@@ -27,6 +34,6 @@ export const renderAboutPage = (): void => {
         const description = document.createElement('div');
         description.textContent = developer.description;
         card.append(title, github, description);
-        main.append(card);
+        container.append(card);
     });
 };

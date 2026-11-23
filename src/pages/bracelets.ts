@@ -1,7 +1,22 @@
+import { activePage } from './mainPage';
+
 export const renderBraceletsPage = () => {
-    const main = document.querySelector('#main');
-    if (!main) {
+    const container = document.querySelector('#bracelets-container');
+    if (!container) {
         return;
     }
-    main.replaceChildren();
+    container.classList.toggle('activePage', container.id === activePage);
+
+    if (container.hasChildNodes()) {
+        updateBraceletData();
+        return;
+    }
+
+    // статическая часть страницы
+
+    updateBraceletData();
+};
+
+export const updateBraceletData = () => {
+    // изменяемые данные
 };
