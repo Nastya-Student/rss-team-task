@@ -17,3 +17,26 @@
         --background-color: rgb(47, 68, 153);
     }
 }
+
+a {
+    text-decoration: none;
+}
+#header-buttons,
+nav,
+header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+nav a.active {
+    color: #000000;
+}
+
+.activePage {
+    display: block;
+}
+
+section {
+    display: none;
+}
