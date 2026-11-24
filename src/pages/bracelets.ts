@@ -1,6 +1,6 @@
-import { createElement } from './components/createElement.ts';
-import { renderCard } from './components/renderCard.ts';
-import products from './data/products.json' with { type: 'json' };
+import { createElement } from '../components/createElement.ts';
+import { renderCard } from '../components/renderCard.ts';
+import products from '../data/products.json' with { type: 'json' };
 
 export const renderBraceletsPage = () => {
     const section = document.querySelector<HTMLElement>('#bracelets-container');
