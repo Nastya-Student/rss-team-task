@@ -1,11 +1,7 @@
 import { createFooter } from '../components/footer';
 import { createHeader } from '../components/header';
-
-export let activePage = 'about-container';
-
-export const updateActivePage = (id: string): void => {
-    activePage = id;
-};
+import { createSection } from '../components/section';
+import { PAGE } from './pages';
 
 export const renderMainPage = () => {
     const container = document.querySelector('#app');
@@ -16,16 +12,17 @@ export const renderMainPage = () => {
     const main = document.createElement('main');
     main.id = 'main';
 
-    const about = document.createElement('section');
-    about.id = 'about-container';
+    const about = createSection(PAGE.ABOUT);
+    const bracelets = createSection(PAGE.BRACELETS);
+    const cart = createSection(PAGE.CART);
+    const beads = createSection(PAGE.BEADS);
+    const charms = createSection(PAGE.CHARMS);
+    const details = createSection(PAGE.DETAILS);
+    const favorites = createSection(PAGE.FAVORITES);
+    const sets = createSection(PAGE.SETS);
+    const errorPage = createSection(PAGE.ERROR);
 
-    const bracelets = document.createElement('section');
-    bracelets.id = 'bracelets-container';
-
-    const cart = document.createElement('section');
-    cart.id = 'cart-container';
-
-    main.append(about, bracelets, cart);
+    main.append(about, bracelets, cart, beads, details, charms, favorites, sets, errorPage);
 
     const footer = createFooter();
     container.append(header, main, footer);

@@ -1,48 +1,64 @@
 import { renderAboutPage } from './pages/about';
 import { renderBraceletsPage } from './pages/bracelets';
 import { renderCartPage } from './pages/cart';
-import { updateActivePage } from './pages/mainPage';
+import { PAGE } from './pages/pages';
 
 export const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-export const handleNavLinkClick = (href: string) => {
-    navigate(href);
-    updateActiveLink();
-    renderPage();
+export let activePage = '';
+
+export const updateActivePage = (id: string): void => {
+    activePage = id;
 };
 
-export const updateActiveLink = () => {};
+export const handleNavLinkClick = (href: string) => {
+    navigate(href);
+    updatePage();
+};
+
+export const updatePage = () => {
+    const path = checkPath(window.location.pathname.split('/').pop() || '');
+    updateActivePage(`${path}-container`);
+    updateActiveLink(path);
+    renderPages();
+};
+
+const checkPath = (path: string): string => {
+    if (path === '') {
+        navigate(`/${PAGE.BRACELETS}`);
+        return PAGE.BRACELETS;
+    }
+    if (
+        path === PAGE.ABOUT ||
+        path === PAGE.BEADS ||
+        path === PAGE.BRACELETS ||
+        path === PAGE.CART ||
+        path === PAGE.CHARMS ||
+        path === PAGE.DETAILS ||
+        path === PAGE.FAVORITES ||
+        path === PAGE.ERROR
+    ) {
+        return path;
+    }
+    navigate(`/${PAGE.ERROR}`);
+    return PAGE.ERROR;
+};
 
 export const navigate = (href: string) => {
     window.history.pushState(null, '', BASE_PATH + href);
 };
 
-type RouteHandler = () => void;
-
-export const routes: Record<string, RouteHandler> = {
-    '/': renderBraceletsPage,
-    '/bracelets': renderBraceletsPage,
-    '/cart': renderCartPage,
-    '/about': renderAboutPage,
+export const updateActiveLink = (path: string) => {
+    const links = document.querySelectorAll<HTMLLinkElement>('.nav-link');
+    links.forEach((link) => {
+        const linkPath = new URL(link.href).pathname;
+        link.classList.toggle('active-link', linkPath === `/${path}`);
+    });
 };
 
+// updates sections display and dynamic blocks
 export const renderPages = () => {
     renderAboutPage();
     renderBraceletsPage();
     renderCartPage();
-};
-
-export const renderPage = () => {
-    const path = window.location.pathname.split('/').pop();
-
-    // const handler = routes[`/${path}`];
-
-    // if (handler) {
-    updateActivePage(`${path}-container`);
-    // handler();
-    renderPages();
-    // } else {
-    //     updateActivePage(`error-container`);
-    //     renderErrorPage();
-    // }
 };

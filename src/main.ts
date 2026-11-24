@@ -1,10 +1,14 @@
 import { handleNavLinks } from './components/link';
 import { renderMainPage } from './pages/mainPage';
-import { renderPages } from './routing';
+import { updatePage } from './routing';
 import './style.css';
 
 document.addEventListener('DOMContentLoaded', () => {
     renderMainPage();
-    renderPages();
+    updatePage();
     handleNavLinks();
+});
+
+window.addEventListener('popstate', () => {
+    updatePage();
 });
