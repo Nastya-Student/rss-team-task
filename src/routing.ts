@@ -1,7 +1,13 @@
 import { renderAboutPage } from './pages/about';
+import { renderBeadsPage } from './pages/beads';
 import { renderBraceletsPage } from './pages/bracelets';
 import { renderCartPage } from './pages/cart';
+import { renderCharmsPage } from './pages/charms';
+import { renderDetailsPage } from './pages/details';
+import { renderErrorPage } from './pages/errorPage';
+import { renderFavoritesPage } from './pages/favorites';
 import { PAGE } from './pages/pages';
+import { renderSetsPage } from './pages/sets';
 
 export const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -61,4 +67,10 @@ export const renderPages = () => {
     renderAboutPage();
     renderBraceletsPage();
     renderCartPage();
+    renderBeadsPage();
+    renderCharmsPage();
+    renderDetailsPage();
+    renderErrorPage();
+    renderFavoritesPage();
+    renderSetsPage();
 };
