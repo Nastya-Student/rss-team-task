@@ -1,16 +1,22 @@
-import { activePage } from './mainPage';
+import { activePage } from '../routing';
+import { PAGE } from './pages';
 
 export const renderCartPage = (): void => {
-    const container = document.querySelector('#cart-container');
+    const container = document.querySelector(`#${PAGE.CART}-container`);
     if (!container) {
         return;
     }
-    container.classList.toggle('activePage', container.id === activePage);
+    container.classList.toggle('active-page', container.id === activePage);
 
     if (container.hasChildNodes()) {
         updateCart();
         return;
     }
+
+    const title = document.createElement('h1');
+    title.textContent = `${container.id} page`;
+    container.append(title);
+
     updateCart();
 };
 export const updateCart = () => {};

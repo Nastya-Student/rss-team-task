@@ -21,6 +21,7 @@
 a {
     text-decoration: none;
 }
+
 #header-buttons,
 nav,
 header {
@@ -29,11 +30,11 @@ header {
     gap: 1rem;
 }
 
-nav a.active {
+nav a.active-link {
     color: #000000;
 }
 
-.activePage {
+.active-page {
     display: block;
 }
 

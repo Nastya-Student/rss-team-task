@@ -1,23 +1,30 @@
-import { activePage } from './mainPage';
+import { activePage } from '../routing';
+import { PAGE } from './pages';
 
 type Developer = {
+    image: string;
     name: string;
     github: string;
     description: string;
 };
 
 export const developers: Developer[] = [
-    { name: 'Ayzana', github: 'https://github.com/ayzana', description: 'design, catalog' },
-    { name: 'Nastya', github: 'https://github.com/nastya-student', description: 'architecture, cart, about page' },
+    { image: '', name: 'Ayzana', github: 'https://github.com/ayzana', description: 'design, catalog' },
+    {
+        image: '',
+        name: 'Nastya',
+        github: 'https://github.com/nastya-student',
+        description: 'architecture, cart, about page',
+    },
 ];
 
 export const renderAboutPage = (): void => {
-    const container = document.querySelector('#about-container');
+    const container = document.querySelector(`#${PAGE.ABOUT}-container`);
     if (!container) {
         return;
     }
 
-    container.classList.toggle('activePage', container.id === activePage);
+    container.classList.toggle('active-page', container.id === activePage);
 
     if (container.hasChildNodes()) {
         return;

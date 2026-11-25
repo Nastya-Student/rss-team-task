@@ -1,11 +1,12 @@
-import { activePage } from './mainPage';
+import { activePage } from '../routing';
+import { PAGE } from './pages';
 
 export const renderBraceletsPage = () => {
-    const container = document.querySelector('#bracelets-container');
+    const container = document.querySelector(`#${PAGE.BRACELETS}-container`);
     if (!container) {
         return;
     }
-    container.classList.toggle('activePage', container.id === activePage);
+    container.classList.toggle('active-page', container.id === activePage);
 
     if (container.hasChildNodes()) {
         updateBraceletData();
