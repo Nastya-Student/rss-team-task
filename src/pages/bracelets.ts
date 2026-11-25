@@ -1,12 +1,10 @@
 import { createElement } from '../components/createElement.ts';
 import { renderCard } from '../components/renderCard.ts';
 import products from '../data/products.json' with { type: 'json' };
+import { activePage } from '../routing';
+import { PAGE } from '../pages';
 
-export const renderBraceletsPage = () => {
-    const section = document.querySelector<HTMLElement>('#bracelets-container');
-    if (!section) return;
-    section.replaceChildren();
-
+export const updateBraceletData = (container: Element) => {
     const introduction = createElement({
         classes: ['introduction'],
         children: [
@@ -31,16 +29,24 @@ export const renderBraceletsPage = () => {
     const toolbar = createElement({ classes: ['toolbar'] });
     const productGrid = createElement({ classes: ['product-grid'] });
     const rightSide = createElement({ classes: ['right-side'] });
-    section.append(introduction);
     const content = createElement({ classes: ['main-content'] });
-
-    content.append(filter, toolbar, productGrid);
-    section.append(introduction, content);
-    content.append(filter, rightSide);
-    rightSide.append(toolbar, productGrid);
-    section.append(content);
-
     products.forEach((element) => {
         productGrid.append(renderCard(element));
     });
+
+    rightSide.append(toolbar, productGrid);
+    content.append(filter, rightSide);
+    container.append(introduction, content);
+};
+
+export const renderBraceletsPage = () => {
+    const container = document.querySelector(`#${PAGE.BRACELETS}-container`);
+    if (!container) {
+        return;
+    }
+    container.classList.toggle('active-page', container.id === activePage);
+    if (container.hasChildNodes()) {
+        return;
+    }
+    updateBraceletData(container);
 };
