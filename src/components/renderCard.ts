@@ -1,11 +1,12 @@
 import { createElement } from './createElement';
 
 interface Product {
-    id: string | number;
+    id: string;
     title: string;
     image: string;
     material: string;
     subcategory: string;
+    category: string;
     price: number;
     rating: number;
 }

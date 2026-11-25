@@ -46,6 +46,7 @@ export const renderBraceletsPage = () => {
     }
     container.classList.toggle('active-page', container.id === activePage);
     if (container.hasChildNodes()) {
+        updateBraceletData(container);
         return;
     }
     updateBraceletData(container);
