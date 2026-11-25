@@ -7,6 +7,8 @@ interface Product {
     material: string;
     subcategory: string;
     category: string;
+    colors?: string[];
+    sizes?: string[];
     price: number;
     rating: number;
 }
