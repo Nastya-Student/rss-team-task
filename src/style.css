@@ -116,3 +116,27 @@ h2 {
 .product-card:hover .product-card__btn {
     opacity: 1;
 }
+
+a {
+    text-decoration: none;
+}
+
+#header-buttons,
+nav,
+header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+nav a.active-link {
+    color: #000000;
+}
+
+.active-page {
+    display: block;
+}
+
+section {
+    display: none;
+}
