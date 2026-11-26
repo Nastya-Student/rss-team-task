@@ -4,6 +4,19 @@
     @media (max-width: 1024px) {
         font-size: 16px;
     }
+    --font-family: 'Inter', sans-serif;
+    --second-family: 'Playfair Display', serif;
+
+    --bg-color: #f5ede4;
+    --text-color: #3d2b1f;
+    --text-light: #8b6f5e;
+
+    --product-color-beige: #e5d0ae;
+    --product-color-brown: #a3714e;
+    --product-color-sand: #c5b5a1;
+    --product-color-green: #7e8b78;
+    --product-color-pink: #e4c5ba;
+    --product-color-dark: #3d342d;
 }
 
 * {
@@ -16,6 +29,15 @@
     :root {
         --background-color: rgb(47, 68, 153);
     }
+}
+
+body {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--text-color);
 }
 
 a {
@@ -40,4 +62,93 @@ nav a.active-link {
 
 section {
     display: none;
+}
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+h2 {
+    font-family: var(--second-family);
+    font-weight: 400;
+    font-size: 52px;
+}
+.introduction {
+    margin-bottom: 28px;
+}
+.introduction-info {
+    display: flex;
+    justify-content: space-between;
+}
+.main-content {
+    display: flex;
+    gap: 40px;
+}
+.filter {
+    min-width: 250px;
+}
+.right-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+.product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    cursor: pointer;
+}
+.product-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.product-card__title {
+    font-weight: 400;
+    font-size: 21px;
+}
+.product-card__categories {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+    text-transform: uppercase;
+}
+.product-card__rating {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--text-light);
+}
+.product-card__price {
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 14px;
+}
+.product-card__btn {
+    border-radius: 3px;
+    width: 286px;
+    height: 44px;
+    border: none;
+    background-color: var(--text-color);
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--bg-color);
+    position: absolute;
+    cursor: pointer;
+    top: 259px;
+    left: 14px;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+.product-card:hover .product-card__btn {
+    opacity: 1;
 }
