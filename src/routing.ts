@@ -1,7 +1,7 @@
 import { renderAboutPage } from './pages/about';
 import { renderBeadsPage } from './pages/beads';
 import { renderBraceletsPage } from './pages/bracelets';
-import { renderCartPage } from './pages/cart';
+import { renderCartPage } from './pages/cart/cart';
 import { renderCharmsPage } from './pages/charms';
 import { renderDetailsPage } from './pages/details';
 import { renderErrorPage } from './pages/errorPage';

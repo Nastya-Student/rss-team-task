@@ -37,13 +37,3 @@ nav a.active-link {
     align-items: center;
     gap: 11px;
 }
-
-#nav-search-input {
-    background-color: inherit;
-    padding: 4px;
-    border: 0.1px solid var(--text-color);
-    &:focus {
-        outline: none;
-        background-color: var(--input-focus-bg);
-    }
-}

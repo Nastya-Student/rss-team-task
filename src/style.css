@@ -47,6 +47,17 @@ a {
     text-decoration: none;
 }
 
+input,
+button {
+    background-color: inherit;
+    padding: 4px;
+    border: 0.1px solid var(--text-color);
+    &:focus {
+        outline: none;
+        background-color: var(--input-focus-bg);
+    }
+}
+
 #app {
     padding: 0rem 4rem;
 }

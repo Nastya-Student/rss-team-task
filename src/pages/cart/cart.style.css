@@ -1,0 +1,18 @@
+#cart-amount-container {
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.promocode {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.cart-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
