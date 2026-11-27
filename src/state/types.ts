@@ -10,8 +10,8 @@ export interface Product {
     subcategory: string;
     price: number;
     rating: number;
-    color?: string;
-    beadSize?: string;
+    color: string;
+    beadSize: string;
 }
 
 export interface ProductCartItem {
