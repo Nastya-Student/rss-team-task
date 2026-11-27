@@ -2,6 +2,7 @@ import { createElement } from '../components/createElement.ts';
 import { renderCard } from '../components/renderCard.ts';
 import products from '../data/products.json' with { type: 'json' };
 import { activePage } from '../routing';
+import type { Product } from '../types/types.ts';
 import { PAGE } from './pages';
 
 export const renderBraceletsPage = () => {
@@ -12,7 +13,7 @@ export const renderBraceletsPage = () => {
     container.classList.toggle('active-page', container.id === activePage);
 
     if (container.hasChildNodes()) {
-        updateBraceletData();
+        updateBraceletData(products);
         return;
     }
 
@@ -48,9 +49,10 @@ export const renderBraceletsPage = () => {
         productGrid.append(renderCard(element));
     });
 
-    updateBraceletData();
+    updateBraceletData(products);
 };
 
-export const updateBraceletData = () => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const updateBraceletData = (products: Product[]): void => {
     // изменяемые данные
 };

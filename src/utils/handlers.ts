@@ -1,4 +1,7 @@
+import { updateBraceletData } from '../pages/bracelets';
 import { handleNavLinkClick } from '../routing';
+import { debounce } from './debounce';
+import { searchBracelets } from './searchBracelets';
 
 export const handleNavLinks = (): void => {
     const links = document.querySelectorAll<HTMLElement>('.nav-link');
@@ -10,6 +13,7 @@ export const handleNavLinks = (): void => {
     });
 
     handleNavSearchIcon();
+    handleNavSearch();
 };
 
 export const handleNavSearchIcon = (): void => {
@@ -22,5 +26,21 @@ export const handleNavSearchIcon = (): void => {
         if (!input?.contains(event.target as Node) && !icon?.contains(event.target as Node)) {
             input?.classList.add('inactive-item');
         }
+    });
+};
+
+const handleNavSearch = (): void => {
+    const input = document.querySelector<HTMLInputElement>('#nav-search-input');
+    if (!input) {
+        return;
+    }
+
+    const debouncedSearch = debounce((value: string) => {
+        const products = searchBracelets(value);
+        updateBraceletData(products);
+    }, 3000);
+
+    input.addEventListener('input', () => {
+        debouncedSearch(input.value);
     });
 };
