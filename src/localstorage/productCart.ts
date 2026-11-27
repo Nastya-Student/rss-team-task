@@ -1,5 +1,5 @@
-import { isProductArray } from '../state/productGuard';
-import type { ProductCartItem } from '../state/types';
+import { isProductArray } from '../types/productGuard';
+import type { ProductCartItem } from '../types/types';
 
 export const getProducts = (): ProductCartItem[] => {
     const products: unknown[] = JSON.parse(localStorage.getItem('products') ?? '[]');

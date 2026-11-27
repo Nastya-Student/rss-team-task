@@ -1,4 +1,4 @@
-import { handleNavLinks } from './components/link';
+import { handleNavLinks } from './utils/handlers';
 import { renderMainPage } from './pages/mainPage';
 import { updatePage } from './routing';
 import './style.css';

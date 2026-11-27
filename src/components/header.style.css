@@ -1,0 +1,49 @@
+#header-buttons,
+#header-icons,
+nav,
+header,
+#header-cart {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.875rem;
+}
+
+#header-cart {
+    gap: 0.375rem;
+}
+
+nav {
+    width: 60%;
+}
+
+header {
+    padding: 1.875rem 0rem;
+}
+
+nav a.active-link {
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 11px;
+}
+
+#header-cart-amount {
+    font-size: small;
+}
+
+#search-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 11px;
+}
+
+#nav-search-input {
+    background-color: inherit;
+    padding: 4px;
+    border: 0.1px solid var(--text-color);
+    &:focus {
+        outline: none;
+        background-color: var(--input-focus-bg);
+    }
+}
