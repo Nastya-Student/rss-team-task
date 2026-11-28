@@ -10,8 +10,8 @@ export interface Product {
     subcategory: string;
     price: number;
     rating: number;
-    color?: string;
-    beadSize?: string;
+    color: string;
+    beadSize: string;
 }
 
 export interface ProductCartItem {
@@ -19,6 +19,15 @@ export interface ProductCartItem {
     amount: number;
 }
 
+export interface FilterState {
+    subcategories: string[];
+    materials: string[];
+    colors: string[];
+    priceRange: {
+        min: number;
+        max: number;
+    };
+}
 // export interface Beads extends Product{}
 
 // export interface charms extends Product{}

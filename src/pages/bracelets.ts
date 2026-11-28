@@ -1,5 +1,6 @@
 import { createElement } from '../components/createElement.ts';
 import { renderCard } from '../components/renderCard.ts';
+import { filtersPanel } from '../components/filter.ts';
 import products from '../data/products.json' with { type: 'json' };
 import { activePage } from '../routing';
 import { PAGE } from './pages';
@@ -33,16 +34,16 @@ export const renderBraceletsPage = () => {
             },
         ],
     });
-    const filter = createElement({
-        classes: ['filter'],
-        children: [{ tag: 'p', text: 'Filter', classes: ['filter-title'] }],
-    });
+    // const filter = createElement({
+    //     classes: ['filter'],
+    //     children: [{ tag: 'p', text: 'Filter', classes: ['filter-title'] }],
+    // });
     const toolbar = createElement({ classes: ['toolbar'] });
     const productGrid = createElement({ classes: ['product-grid'] });
     const rightSide = createElement({ classes: ['right-side'] });
     const content = createElement({ classes: ['main-content'] });
     rightSide.append(toolbar, productGrid);
-    content.append(filter, rightSide);
+    content.append(filtersPanel, rightSide);
     container.append(introduction, content);
     products.forEach((element) => {
         productGrid.append(renderCard(element));

@@ -1,17 +1,6 @@
 import { createElement } from './createElement';
 import type { Product } from '../state/types';
 
-// interface Product {
-//     id: string;
-//     title: string;
-//     image: string;
-//     material: string;
-//     subcategory: string;
-//     category: string;
-//     price: number;
-//     rating: number;
-// }
-
 export function renderCard(product: Product): HTMLElement {
     return createElement({
         tag: 'article',
