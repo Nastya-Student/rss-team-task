@@ -5,6 +5,7 @@ import { PAGE } from '../pages';
 import './cart.style.css';
 import { renderCartCard } from '../../components/cartCard';
 import { getProducts } from '../../utils/localstorage/productCart';
+import { calculateCost } from '../../utils/cartActions';
 
 export const renderCartPage = (): void => {
     const container = document.querySelector(`#${PAGE.CART}-container`);
@@ -58,7 +59,7 @@ export const renderCartPage = (): void => {
             },
             {
                 tag: 'div',
-                text: 'Total cost: 0',
+                text: `Total cost: ${calculateCost()}`,
                 classes: ['total-cost'],
                 attrs: { id: 'total-cost' },
             },
@@ -93,4 +94,9 @@ export const updateCart = (products: ProductCartItem[]) => {
     products.forEach((element) => {
         container.append(renderCartCard(element));
     });
+    const cost = document.querySelector('#total-cost');
+    if (!cost) {
+        return;
+    }
+    cost.textContent = `Total cost: ${calculateCost()}`;
 };

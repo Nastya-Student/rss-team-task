@@ -28,3 +28,10 @@ export const removeFromCart = (id: string | number): void => {};
 export const increaseProductsInCart = (id: string | number): void => {};
 
 export const decreaseProductsInCart = (id: string | number): void => {};
+
+export const calculateCost = (): number => {
+    const cartItems = getProducts();
+    return cartItems.reduce((acc, currentValue) => {
+        return acc + currentValue.product.price * currentValue.amount;
+    }, 0);
+};
