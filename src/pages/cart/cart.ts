@@ -94,6 +94,7 @@ export const updateCart = (products: ProductCartItem[]) => {
     products.forEach((element) => {
         container.append(renderCartCard(element));
     });
+
     const cost = document.querySelector('#total-cost');
     if (!cost) {
         return;

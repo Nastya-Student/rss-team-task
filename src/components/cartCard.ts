@@ -48,11 +48,21 @@ export function renderCartCard(item: ProductCartItem): HTMLElement {
 
                     createElement({
                         tag: 'div',
-                        classes: ['product-card__btn'],
+                        classes: ['product-card__btn', 'cart-item-buttons'],
                         children: [
-                            { tag: 'button', text: '+', attrs: { 'data-id': String(product.id) } },
-                            { tag: 'div', text: '0', attrs: { id: `${product.id}` } },
-                            { tag: 'button', text: '-', attrs: { 'data-id': String(product.id) } },
+                            {
+                                tag: 'button',
+                                classes: ['increase-product__btn'],
+                                text: '+',
+                                attrs: { 'data-id': String(product.id) },
+                            },
+                            { tag: 'div', text: `${item.amount}`, attrs: { id: `${product.id}` } },
+                            {
+                                tag: 'button',
+                                classes: ['decrease-product__btn'],
+                                text: '-',
+                                attrs: { 'data-id': String(product.id) },
+                            },
                         ],
                     }),
                 ],

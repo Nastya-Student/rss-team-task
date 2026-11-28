@@ -1,8 +1,10 @@
 import { updateHeaderCart } from '../components/header';
 import { updateBraceletData } from '../pages/bracelets';
+import { updateCart } from '../pages/cart/cart';
 import { handleNavLinkClick } from '../routing';
-import { addToCart } from './cartActions';
+import { addToCart, decreaseProductsInCart, increaseProductsInCart } from './cartActions';
 import { debounce } from './debounce';
+import { getProducts } from './localstorage/productCart';
 import { searchBracelets } from './searchBracelets';
 
 export const handleNavLinks = (): void => {
@@ -51,15 +53,46 @@ const handleNavSearch = (): void => {
     });
 };
 
-export const addToCartButtonsHandler = (): void => {
+export const handleAddToCartButtons = (): void => {
     const buttons = document.querySelectorAll<HTMLButtonElement>('.product-card__btn');
     buttons.forEach((button) => {
         button.addEventListener('click', () => {
             const productId = button.dataset.id;
-
             if (productId) {
                 addToCart(productId);
                 updateHeaderCart();
+            }
+        });
+    });
+};
+
+export const handleIncreaseButtons = (): void => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.increase-product__btn');
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const productId = button.dataset.id;
+            if (productId) {
+                increaseProductsInCart(productId);
+                updateHeaderCart();
+                updateCart(getProducts());
+                handleIncreaseButtons();
+                handleDecreaseButtons();
+            }
+        });
+    });
+};
+
+export const handleDecreaseButtons = (): void => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.decrease-product__btn');
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const productId = button.dataset.id;
+            if (productId) {
+                decreaseProductsInCart(productId);
+                updateHeaderCart();
+                updateCart(getProducts());
+                handleIncreaseButtons();
+                handleDecreaseButtons();
             }
         });
     });

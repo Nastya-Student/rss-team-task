@@ -19,15 +19,35 @@ export const addToCart = (id: string): void => {
         }
     }
     const totalAmount = getTotalAmount();
-
     setTotalAmount(totalAmount + 1);
 };
 
 export const removeFromCart = (id: string | number): void => {};
 
-export const increaseProductsInCart = (id: string | number): void => {};
+export const increaseProductsInCart = (id: string | number): void => {
+    const cartProducts = getProducts();
+    const productItem = cartProducts.find((item) => item.product.id === id);
+    if (productItem) {
+        productItem.amount += 1;
+        setProducts(cartProducts);
+        const totalAmount = getTotalAmount();
+        setTotalAmount(totalAmount + 1);
+    }
+};
 
-export const decreaseProductsInCart = (id: string | number): void => {};
+export const decreaseProductsInCart = (id: string | number): void => {
+    const cartProducts = getProducts();
+    const productItem = cartProducts.find((item) => item.product.id === id);
+    if (productItem) {
+        productItem.amount -= 1;
+        if (productItem.amount <= 0) {
+            productItem.amount = 0;
+        }
+        setProducts(cartProducts);
+        const totalAmount = getTotalAmount();
+        setTotalAmount(totalAmount - 1);
+    }
+};
 
 export const calculateCost = (): number => {
     const cartItems = getProducts();

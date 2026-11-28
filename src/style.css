@@ -159,3 +159,13 @@ h2 {
 .product-card:hover .product-card__btn {
     opacity: 1;
 }
+
+.cart-item-buttons {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.cart-item-buttons button {
+    color: #f3f1ef;
+}
