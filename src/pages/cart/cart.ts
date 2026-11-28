@@ -6,6 +6,7 @@ import './cart.style.css';
 import { renderCartCard } from '../../components/cartCard';
 import { getProducts, getTotalAmount } from '../../utils/localstorage/productCart';
 import { calculateCost } from '../../utils/cartActions';
+import { handleDecreaseButtons, handleIncreaseButtons } from '../../utils/handlers';
 
 export const renderCartPage = (): void => {
     const container = document.querySelector(`#${PAGE.CART}-container`);
@@ -106,4 +107,6 @@ export const updateCart = (products: ProductCartItem[]) => {
         return;
     }
     items.textContent = `${getTotalAmount()} items`;
+    handleIncreaseButtons();
+    handleDecreaseButtons();
 };

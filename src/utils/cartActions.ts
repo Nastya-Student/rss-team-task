@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { getProducts, getTotalAmount, setProducts, setTotalAmount } from './localstorage/productCart';
 import products from '../data/products.json' with { type: 'json' };
 import { isProduct } from '../types/productGuard';
@@ -21,8 +20,6 @@ export const addToCart = (id: string): void => {
     const totalAmount = getTotalAmount();
     setTotalAmount(totalAmount + 1);
 };
-
-export const removeFromCart = (id: string | number): void => {};
 
 export const increaseProductsInCart = (id: string | number): void => {
     const cartProducts = getProducts();
@@ -54,4 +51,9 @@ export const calculateCost = (): number => {
     return cartItems.reduce((acc, currentValue) => {
         return acc + currentValue.product.price * currentValue.amount;
     }, 0);
+};
+
+export const clearCart = (): void => {
+    setProducts([]);
+    setTotalAmount(0);
 };

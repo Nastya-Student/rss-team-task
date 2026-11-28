@@ -2,7 +2,7 @@ import { updateHeaderCart } from '../components/header';
 import { updateBraceletData } from '../pages/bracelets';
 import { updateCart } from '../pages/cart/cart';
 import { handleNavLinkClick } from '../routing';
-import { addToCart, decreaseProductsInCart, increaseProductsInCart } from './cartActions';
+import { addToCart, clearCart, decreaseProductsInCart, increaseProductsInCart } from './cartActions';
 import { debounce } from './debounce';
 import { getProducts } from './localstorage/productCart';
 import { searchBracelets } from './searchBracelets';
@@ -75,8 +75,6 @@ export const handleIncreaseButtons = (): void => {
                 increaseProductsInCart(productId);
                 updateHeaderCart();
                 updateCart(getProducts());
-                handleIncreaseButtons();
-                handleDecreaseButtons();
             }
         });
     });
@@ -91,9 +89,19 @@ export const handleDecreaseButtons = (): void => {
                 decreaseProductsInCart(productId);
                 updateHeaderCart();
                 updateCart(getProducts());
-                handleIncreaseButtons();
-                handleDecreaseButtons();
             }
         });
+    });
+};
+
+export const handleClearCart = (): void => {
+    const clearButton = document.querySelector<HTMLButtonElement>('#clear-cart-button');
+    if (!clearButton) {
+        return;
+    }
+    clearButton.addEventListener('click', () => {
+        clearCart();
+        updateHeaderCart();
+        updateCart(getProducts());
     });
 };
