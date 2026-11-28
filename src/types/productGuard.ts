@@ -18,7 +18,7 @@ export const isProduct = (obj: unknown): obj is Product => {
         typeof product.subcategory === 'string' &&
         typeof product.price === 'number' &&
         typeof product.rating === 'number' &&
-        typeof product.color === 'string' &&
+        (typeof product.color === 'string' || typeof product.color === 'undefined') &&
         (typeof product.beadSize === 'string' || typeof product.beadSize === 'undefined');
 
     return isProduct;

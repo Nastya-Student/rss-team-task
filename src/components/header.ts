@@ -1,6 +1,7 @@
 import { createElement } from './createElement';
 import { createLink } from './link';
 import './header.style.css';
+import { getTotalAmount } from '../utils/localstorage/productCart';
 
 export const createHeader = (): HTMLElement => {
     const header = document.createElement('header');
@@ -69,7 +70,7 @@ export const createHeader = (): HTMLElement => {
             },
             {
                 tag: 'div',
-                text: '(0)',
+                text: `(${getTotalAmount()})`,
                 classes: ['nav-link-amount'],
                 attrs: { id: 'header-cart-amount' },
             },
@@ -84,4 +85,12 @@ export const createHeader = (): HTMLElement => {
 
     header.append(logo, nav);
     return header;
+};
+
+export const updateHeaderCart = (): void => {
+    const headerCart = document.querySelector('#header-cart-amount');
+    if (!headerCart) {
+        return;
+    }
+    headerCart.textContent = String(getTotalAmount());
 };

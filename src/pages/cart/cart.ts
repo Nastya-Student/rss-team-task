@@ -4,7 +4,7 @@ import type { ProductCartItem } from '../../types/types';
 import { PAGE } from '../pages';
 import './cart.style.css';
 import { renderCartCard } from '../../components/cartCard';
-import { getProducts } from '../../localstorage/productCart';
+import { getProducts } from '../../utils/localstorage/productCart';
 
 export const renderCartPage = (): void => {
     const container = document.querySelector(`#${PAGE.CART}-container`);
@@ -89,6 +89,7 @@ export const updateCart = (products: ProductCartItem[]) => {
     if (!container) {
         return;
     }
+    container.replaceChildren();
     products.forEach((element) => {
         container.append(renderCartCard(element));
     });

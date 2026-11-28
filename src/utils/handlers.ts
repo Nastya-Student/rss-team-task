@@ -1,5 +1,7 @@
+import { updateHeaderCart } from '../components/header';
 import { updateBraceletData } from '../pages/bracelets';
 import { handleNavLinkClick } from '../routing';
+import { addToCart } from './cartActions';
 import { debounce } from './debounce';
 import { searchBracelets } from './searchBracelets';
 
@@ -46,5 +48,19 @@ const handleNavSearch = (): void => {
 
     input.addEventListener('input', () => {
         debouncedSearch(input.value);
+    });
+};
+
+export const addToCartButtonsHandler = (): void => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.product-card__btn');
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const productId = button.dataset.id;
+
+            if (productId) {
+                addToCart(productId);
+                updateHeaderCart();
+            }
+        });
     });
 };
