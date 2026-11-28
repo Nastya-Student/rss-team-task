@@ -4,7 +4,7 @@ import type { ProductCartItem } from '../../types/types';
 import { PAGE } from '../pages';
 import './cart.style.css';
 import { renderCartCard } from '../../components/cartCard';
-import { getProducts } from '../../utils/localstorage/productCart';
+import { getProducts, getTotalAmount } from '../../utils/localstorage/productCart';
 import { calculateCost } from '../../utils/cartActions';
 
 export const renderCartPage = (): void => {
@@ -30,7 +30,7 @@ export const renderCartPage = (): void => {
             {
                 classes: ['introduction-info'],
                 children: [
-                    { tag: 'p', text: '0 items' },
+                    { tag: 'p', text: `${getTotalAmount()} items`, attrs: { id: 'introduction-total-items' } },
                     { tag: 'p', text: 'Your wonderful choice.' },
                 ],
             },
@@ -99,4 +99,10 @@ export const updateCart = (products: ProductCartItem[]) => {
         return;
     }
     cost.textContent = `Total cost: ${calculateCost()}`;
+
+    const items = document.querySelector('#introduction-total-items');
+    if (!items) {
+        return;
+    }
+    items.textContent = `${getTotalAmount()} items`;
 };
