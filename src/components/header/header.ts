@@ -1,7 +1,7 @@
-import { createElement } from './createElement';
-import { createLink } from './link';
+import { createElement } from '../createElement';
+import { createLink } from '../link';
 import './header.style.css';
-import { getTotalAmount } from '../utils/localstorage/productCart';
+import { getTotalAmount } from '../../utils/localstorage/productCart';
 
 export const createHeader = (): HTMLElement => {
     const header = document.createElement('header');
@@ -35,7 +35,7 @@ export const createHeader = (): HTMLElement => {
             {
                 tag: 'input',
                 classes: ['inactive-item'],
-                attrs: { id: 'nav-search-input' },
+                attrs: { id: 'nav-search-input', type: 'search' },
             },
             {
                 tag: 'img',

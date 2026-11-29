@@ -19,6 +19,9 @@
     --product-color-dark: #3d342d;
 
     --input-focus-bg: #f3f1ef;
+    --split-line-color: #dfd1c2;
+
+    --split-line: 2px solid var(--split-line-color);
 }
 
 * {
@@ -42,6 +45,12 @@ body {
     color: var(--text-color);
 }
 
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 a {
     color: inherit;
     text-decoration: none;
@@ -63,10 +72,14 @@ input {
 
 #app {
     padding: 0rem 4rem;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
 }
 
 .active-page {
     display: block;
+    flex: 1;
 }
 
 section,

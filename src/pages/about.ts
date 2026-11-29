@@ -30,6 +30,10 @@ export const renderAboutPage = (): void => {
         return;
     }
 
+    const title = document.createElement('h2');
+    title.textContent = 'About';
+    container.append(title);
+
     developers.forEach((developer) => {
         const card = document.createElement('div');
         card.classList.add('developer-card');

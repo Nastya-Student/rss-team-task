@@ -1,4 +1,4 @@
-import { updateHeaderCart } from '../components/header';
+import { updateHeaderCart } from '../components/header/header';
 import { updateBraceletData } from '../pages/bracelets';
 import { updateCart, updateTotalCost } from '../pages/cart/cart';
 import { handleNavLinkClick } from '../routing';
