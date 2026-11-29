@@ -1,5 +1,5 @@
 import { createElement } from './createElement';
-import type { Product } from '../state/types';
+import type { Product } from '../types/types';
 
 // interface Product {
 //     id: string;
