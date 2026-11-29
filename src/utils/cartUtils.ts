@@ -11,11 +11,12 @@ export const addToCart = (id: string): void => {
         setProducts(cartProducts);
     } else {
         const product = products.find((item) => item.id === id);
-        if (isProduct(product)) {
-            const newProductItem: ProductCartItem = { product: product, amount: 1 };
-            cartProducts.push(newProductItem);
-            setProducts(cartProducts);
+        if (!isProduct(product)) {
+            return;
         }
+        const newProductItem: ProductCartItem = { product: product, amount: 1 };
+        cartProducts.push(newProductItem);
+        setProducts(cartProducts);
     }
     const totalAmount = getTotalAmount();
     setTotalAmount(totalAmount + 1);

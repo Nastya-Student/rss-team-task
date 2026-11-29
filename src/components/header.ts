@@ -92,5 +92,5 @@ export const updateHeaderCart = (): void => {
     if (!headerCart) {
         return;
     }
-    headerCart.textContent = String(getTotalAmount());
+    headerCart.textContent = `(${String(getTotalAmount())})`;
 };
