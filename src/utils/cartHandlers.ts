@@ -1,6 +1,6 @@
 import { updateHeaderCart } from '../components/header';
 import { updateBraceletData } from '../pages/bracelets';
-import { updateCart } from '../pages/cart/cart';
+import { updateCart, updateTotalCost } from '../pages/cart/cart';
 import { handleNavLinkClick } from '../routing';
 import { addToCart, clearCart, decreaseProductsInCart, increaseProductsInCart } from './cartUtils';
 import { debounce } from './debounce';
@@ -104,4 +104,21 @@ export const handleClearCart = (): void => {
         updateHeaderCart();
         updateCart(getProducts());
     });
+};
+
+export const handlePromocodeForm = (): void => {
+    const form = document.querySelector<HTMLFormElement>('#promocode-form');
+    if (!form) {
+        return;
+    }
+    form.addEventListener('submit', (event: SubmitEvent) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const value = formData.get('promocode') as string;
+        updateTotalCost(checkPromocode(value));
+    });
+};
+
+const checkPromocode = (promocode: string): boolean => {
+    return promocode === 'SALE10';
 };

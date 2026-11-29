@@ -6,7 +6,7 @@ import './cart.style.css';
 import { renderCartCard } from '../../components/cartCard';
 import { getProducts, getTotalAmount } from '../../utils/localstorage/productCart';
 import { calculateCost } from '../../utils/cartUtils';
-import { handleDecreaseButtons, handleIncreaseButtons } from '../../utils/cartHandlers';
+import { handleDecreaseButtons, handleIncreaseButtons, handlePromocodeForm } from '../../utils/cartHandlers';
 
 export const renderCartPage = (): void => {
     const container = document.querySelector(`#${PAGE.CART}-container`);
@@ -44,7 +44,7 @@ export const renderCartPage = (): void => {
         classes: ['cart-amount-container'],
         children: [
             {
-                tag: 'div',
+                tag: 'form',
                 classes: ['promocode'],
                 children: [
                     {
@@ -57,6 +57,7 @@ export const renderCartPage = (): void => {
                         attrs: { id: 'promocode-button' },
                     },
                 ],
+                attrs: { id: 'promocode-form' },
             },
             {
                 tag: 'div',
@@ -81,6 +82,7 @@ export const renderCartPage = (): void => {
     const input = document.querySelector<HTMLInputElement>('#promocode-input');
     if (input) {
         input.placeholder = 'promo code';
+        input.name = 'promocode';
     }
 
     updateCart(getProducts());
@@ -96,11 +98,7 @@ export const updateCart = (products: ProductCartItem[]) => {
         container.append(renderCartCard(element));
     });
 
-    const cost = document.querySelector('#total-cost');
-    if (!cost) {
-        return;
-    }
-    cost.textContent = `Total cost: ${calculateCost()}`;
+    updateTotalCost();
 
     const items = document.querySelector('#introduction-total-items');
     if (!items) {
@@ -109,4 +107,13 @@ export const updateCart = (products: ProductCartItem[]) => {
     items.textContent = `${getTotalAmount()} items`;
     handleIncreaseButtons();
     handleDecreaseButtons();
+    handlePromocodeForm();
+};
+
+export const updateTotalCost = (promocode: boolean = false): void => {
+    const cost = document.querySelector('#total-cost');
+    if (!cost) {
+        return;
+    }
+    cost.textContent = `Total cost: ${calculateCost(promocode)}`;
 };

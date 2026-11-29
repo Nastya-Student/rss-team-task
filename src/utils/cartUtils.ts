@@ -49,11 +49,15 @@ export const decreaseProductsInCart = (id: string | number): void => {
     }
 };
 
-export const calculateCost = (): number => {
+export const calculateCost = (promocode: boolean = false): number => {
     const cartItems = getProducts();
-    return cartItems.reduce((acc, currentValue) => {
+    let fullCost = cartItems.reduce((acc, currentValue) => {
         return acc + currentValue.product.price * currentValue.amount;
     }, 0);
+    if (promocode) {
+        fullCost = fullCost - fullCost * 0.1;
+    }
+    return fullCost;
 };
 
 export const clearCart = (): void => {
