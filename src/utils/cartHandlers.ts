@@ -46,7 +46,7 @@ const handleNavSearch = (): void => {
     const debouncedSearch = debounce((value: string) => {
         const products = searchBracelets(value);
         updateBraceletData(products);
-    }, 3000);
+    }, 1000);
 
     input.addEventListener('input', () => {
         debouncedSearch(input.value);
