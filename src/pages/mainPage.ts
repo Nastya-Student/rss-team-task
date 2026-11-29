@@ -1,4 +1,4 @@
-import { createFooter } from '../components/footer';
+import { createFooter } from '../components/footer/footer';
 import { createHeader } from '../components/header/header';
 import { createSection } from '../components/section';
 import { PAGE } from './pages';

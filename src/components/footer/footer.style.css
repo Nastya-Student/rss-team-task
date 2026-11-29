@@ -1,0 +1,7 @@
+footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: var(--split-line);
+    padding-top: 1.375rem;
+    padding-bottom: 3.625rem;
+}
