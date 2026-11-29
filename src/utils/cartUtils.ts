@@ -36,13 +36,15 @@ export const decreaseProductsInCart = (id: string | number): void => {
     const cartProducts = getProducts();
     const productItem = cartProducts.find((item) => item.product.id === id);
     if (productItem) {
+        const totalAmount = getTotalAmount();
+        if (productItem.amount > 0) {
+            setTotalAmount(totalAmount - 1);
+        }
         productItem.amount -= 1;
         if (productItem.amount <= 0) {
             productItem.amount = 0;
         }
         setProducts(cartProducts);
-        const totalAmount = getTotalAmount();
-        setTotalAmount(totalAmount - 1);
     }
 };
 

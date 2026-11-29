@@ -2,7 +2,7 @@ import { updateHeaderCart } from '../components/header';
 import { updateBraceletData } from '../pages/bracelets';
 import { updateCart } from '../pages/cart/cart';
 import { handleNavLinkClick } from '../routing';
-import { addToCart, clearCart, decreaseProductsInCart, increaseProductsInCart } from './cartActions';
+import { addToCart, clearCart, decreaseProductsInCart, increaseProductsInCart } from './cartUtils';
 import { debounce } from './debounce';
 import { getProducts } from './localstorage/productCart';
 import { searchBracelets } from './searchBracelets';

@@ -1,4 +1,4 @@
-import { handleAddToCartButtons, handleClearCart, handleNavLinks } from './utils/handlers';
+import { handleAddToCartButtons, handleClearCart, handleNavLinks } from './utils/cartHandlers';
 import { renderMainPage } from './pages/mainPage';
 import { updatePage } from './routing';
 import './style.css';
