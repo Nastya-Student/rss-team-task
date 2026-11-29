@@ -3,6 +3,7 @@ import { renderCard } from '../components/renderCard.ts';
 import products from '../data/products.json' with { type: 'json' };
 import { activePage } from '../routing';
 import type { Product } from '../types/types.ts';
+import { handleAddToCartButtons } from '../utils/cartHandlers.ts';
 import { PAGE } from './pages';
 
 export const renderBraceletsPage = () => {
@@ -39,20 +40,24 @@ export const renderBraceletsPage = () => {
         children: [{ tag: 'p', text: 'Filter', classes: ['filter-title'] }],
     });
     const toolbar = createElement({ classes: ['toolbar'] });
-    const productGrid = createElement({ classes: ['product-grid'] });
+    const productGrid = createElement({ classes: ['product-grid'], attrs: { id: 'bracelet-products-container' } });
     const rightSide = createElement({ classes: ['right-side'] });
     const content = createElement({ classes: ['main-content'] });
     rightSide.append(toolbar, productGrid);
     content.append(filter, rightSide);
     container.append(introduction, content);
-    products.forEach((element) => {
-        productGrid.append(renderCard(element));
-    });
 
     updateBraceletData(products);
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const updateBraceletData = (products: Product[]): void => {
-    // изменяемые данные
+    const container = document.querySelector('#bracelet-products-container');
+    if (!container) {
+        return;
+    }
+    container.replaceChildren();
+    products.forEach((element) => {
+        container.append(renderCard(element));
+    });
+    handleAddToCartButtons();
 };
