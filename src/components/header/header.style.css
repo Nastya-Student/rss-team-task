@@ -20,6 +20,10 @@ nav {
 header {
     padding: 1.875rem 0rem;
     border-bottom: var(--split-line);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    backdrop-filter: blur(15px);
 }
 
 nav a.active-link {
