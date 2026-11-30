@@ -13,7 +13,7 @@ export const developers: Developer[] = [
     {
         name: 'Ayzana',
         github: 'https://github.com/ayzana',
-        description: 'UX/UI design, catalog (bracelets), filter block',
+        description: 'UX/UI design, catalog (bracelets), product cards, filter block',
     },
     {
         name: 'Nastya',
