@@ -10,7 +10,11 @@ type Developer = {
 };
 
 export const developers: Developer[] = [
-    { name: 'Ayzana', github: 'https://github.com/ayzana', description: 'UX/UI design, catalog, filter block' },
+    {
+        name: 'Ayzana',
+        github: 'https://github.com/ayzana',
+        description: 'UX/UI design, catalog (bracelets), filter block',
+    },
     {
         name: 'Nastya',
         github: 'https://github.com/nastya-student',
@@ -46,7 +50,7 @@ export const renderAboutPage = (): void => {
                     },
                     {
                         tag: 'p',
-                        text: 'You can add selected products to your cart, adjust quantities, apply promo codes, and calculate the total cost. ',
+                        text: 'You can add selected products to your cart, adjust quantities, apply promo codes, and calculate the total cost. For testing purposes use SALE10 promo code.',
                     },
                     {
                         tag: 'p',
