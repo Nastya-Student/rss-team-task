@@ -66,11 +66,9 @@ button {
     }
 }
 
-input {
-    &:focus {
-        outline: none;
-        background-color: var(--input-focus-bg);
-    }
+input:focus {
+    outline: none;
+    background-color: var(--input-focus-bg);
 }
 
 #app {

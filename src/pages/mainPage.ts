@@ -12,17 +12,22 @@ export const renderMainPage = () => {
     const main = document.createElement('main');
     main.id = 'main';
 
-    const about = createSection(PAGE.ABOUT);
-    const bracelets = createSection(PAGE.BRACELETS);
-    const cart = createSection(PAGE.CART);
-    const beads = createSection(PAGE.BEADS);
-    const charms = createSection(PAGE.CHARMS);
-    const details = createSection(PAGE.DETAILS);
-    const favorites = createSection(PAGE.FAVORITES);
-    const sets = createSection(PAGE.SETS);
-    const errorPage = createSection(PAGE.ERROR);
+    const pages = [
+        PAGE.ABOUT,
+        PAGE.BEADS,
+        PAGE.BRACELETS,
+        PAGE.CART,
+        PAGE.CHARMS,
+        PAGE.DETAILS,
+        PAGE.FAVORITES,
+        PAGE.SETS,
+        PAGE.ERROR,
+    ];
 
-    main.append(about, bracelets, cart, beads, details, charms, favorites, sets, errorPage);
+    pages.forEach((page) => {
+        const section = createSection(page);
+        main.append(section);
+    });
 
     const footer = createFooter();
     container.append(header, main, footer);
