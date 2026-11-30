@@ -1,4 +1,4 @@
-import { renderAboutPage } from './pages/about';
+import { renderAboutPage } from './pages/about/about';
 import { renderBeadsPage } from './pages/beads';
 import { renderBraceletsPage } from './pages/bracelets';
 import { renderCartPage } from './pages/cart/cart';
