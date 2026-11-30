@@ -1,3 +1,4 @@
+import { createElement } from '../components/createElement';
 import { activePage } from '../routing';
 import { PAGE } from './pages';
 
@@ -13,7 +14,9 @@ export const renderCharmsPage = (): void => {
         return;
     }
 
-    const title = document.createElement('h1');
-    title.textContent = `${container.id} page`;
+    const title = createElement({
+        tag: 'h2',
+        text: 'Charms',
+    });
     container.append(title);
 };
