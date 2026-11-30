@@ -31,8 +31,8 @@ export const updatePage = () => {
 
 const checkPath = (path: string): string => {
     if (path === '') {
-        navigate(`/${PAGE.BRACELETS}`);
-        return PAGE.BRACELETS;
+        navigate(`/${PAGE.ABOUT}`);
+        return PAGE.ABOUT;
     }
     if (
         path === PAGE.ABOUT ||

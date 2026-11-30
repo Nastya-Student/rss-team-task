@@ -18,7 +18,7 @@ export const developers: Developer[] = [
     {
         name: 'Nastya',
         github: 'https://github.com/nastya-student',
-        description: 'cart, about page, search bracelets functionality, routing, deployment, project configs',
+        description: 'cart, about page, search bracelets functionality, header, routing, deployment, project configs',
     },
 ];
 
