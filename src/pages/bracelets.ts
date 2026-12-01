@@ -1,10 +1,11 @@
 import { createElement } from '../components/createElement.ts';
 import { renderCard } from '../components/renderCard.ts';
+import { filtersPanel } from '../components/filter.ts';
+import { filterProducts } from '../utils/filterUtils.ts';
 import products from '../data/products.json' with { type: 'json' };
 import { activePage } from '../routing';
-import type { Product } from '../types/types.ts';
-import { handleAddToCartButtons } from '../utils/cartHandlers.ts';
 import { PAGE } from './pages';
+import type { FilterState, Product } from '../types/types.ts';
 
 export const renderBraceletsPage = () => {
     const container = document.querySelector(`#${PAGE.BRACELETS}-container`);
@@ -14,7 +15,7 @@ export const renderBraceletsPage = () => {
     container.classList.toggle('active-page', container.id === activePage);
 
     if (container.hasChildNodes()) {
-        updateBraceletData(products);
+        updateBraceletData();
         return;
     }
 
@@ -35,29 +36,56 @@ export const renderBraceletsPage = () => {
             },
         ],
     });
-    const filter = createElement({
-        classes: ['filter'],
-        children: [{ tag: 'p', text: 'Filter', classes: ['filter-title'] }],
-    });
+    // const filter = createElement({
+    //     classes: ['filter'],
+    //     children: [{ tag: 'p', text: 'Filter', classes: ['filter-title'] }],
+    // });
     const toolbar = createElement({ classes: ['toolbar'] });
-    const productGrid = createElement({ classes: ['product-grid'], attrs: { id: 'bracelet-products-container' } });
+    const productGrid = createElement({ classes: ['product-grid'] });
     const rightSide = createElement({ classes: ['right-side'] });
     const content = createElement({ classes: ['main-content'] });
     rightSide.append(toolbar, productGrid);
-    content.append(filter, rightSide);
+    content.append(filtersPanel, rightSide);
     container.append(introduction, content);
-
-    updateBraceletData(products);
-};
-
-export const updateBraceletData = (products: Product[]): void => {
-    const container = document.querySelector('#bracelet-products-container');
-    if (!container) {
-        return;
-    }
-    container.replaceChildren();
     products.forEach((element) => {
-        container.append(renderCard(element));
+        productGrid.append(renderCard(element));
     });
-    handleAddToCartButtons();
+
+    updateBraceletData();
 };
+
+function getChecked(name: string): string[] {
+    return Array.from(filtersPanel.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)).map(
+        (el) => el.value
+    );
+}
+
+function readFilters(): FilterState {
+    return {
+        subcategories: getChecked('subcategory'),
+        materials: getChecked('material'),
+        colors: getChecked('color'),
+        priceRange: {
+            min: Math.min(1, 50),
+            max: Math.max(2, 50),
+        },
+    };
+}
+
+export const updateBraceletData = (items: Product[] = products): void => {
+    const productGrid = document.querySelector('.product-grid');
+    if (!productGrid) return;
+    productGrid.replaceChildren();
+    items.forEach((item) => {
+        productGrid.append(renderCard(item));
+    });
+};
+const btnApply = filtersPanel.querySelector('.btn-apply') as HTMLButtonElement;
+
+btnApply.addEventListener('click', () => {
+    const filters = readFilters();
+
+    const result = filterProducts(products, filters);
+
+    updateBraceletData(result);
+});
