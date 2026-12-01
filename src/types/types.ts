@@ -5,6 +5,7 @@ export interface Bracelet extends Product {
 export interface Product {
     id: string | number;
     title: string;
+    category: string;
     image: string;
     material: string;
     subcategory: string;

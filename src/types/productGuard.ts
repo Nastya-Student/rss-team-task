@@ -13,6 +13,7 @@ export const isProduct = (obj: unknown): obj is Product => {
     const isProduct =
         (typeof product.id === 'string' || typeof product.id === 'number') &&
         typeof product.title === 'string' &&
+        typeof product.category === 'string' &&
         typeof product.image === 'string' &&
         typeof product.material === 'string' &&
         typeof product.subcategory === 'string' &&
