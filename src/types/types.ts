@@ -11,10 +11,18 @@ export interface Product {
     subcategory: string;
     price: number;
     rating: number;
-    color?: string;
+    color: string;
     beadSize?: string;
 }
-
+export interface FilterState {
+    subcategories: string[];
+    materials: string[];
+    colors: string[];
+    priceRange: {
+        min: number;
+        max: number;
+    };
+}
 export interface ProductCartItem {
     product: Product;
     amount: number;
